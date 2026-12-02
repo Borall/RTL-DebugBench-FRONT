@@ -345,31 +345,6 @@
   margin-right: var(--size-xs);
 }
 
-/* Theme Toggle Button */
-.theme-toggle {
-  background: none;
-  border: none;
-  color: var(--color-text-secondary);
-  cursor: pointer;
-  padding: var(--size-xs) var(--size-sm);
-  font-size: var(--text-md);
-  border-radius: var(--radius-md);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: auto;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
-}
-
-.theme-toggle:hover {
-  background-color: var(--color-sidebar-accent);
-  color: var(--color-text);
-}
-
-.theme-toggle i {
-  transition: transform var(--transition-normal);
-}
-
 /* Main content */
 .main-content {
   margin-left: var(--sidebar-width);

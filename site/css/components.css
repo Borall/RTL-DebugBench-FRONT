@@ -810,39 +810,6 @@ hr {
   color: white !important;
 }
 
-/* Theme Toggle Button */
-.theme-toggle {
-  background: none;
-  border: none;
-  color: var(--color-text-secondary);
-  cursor: pointer;
-  padding: var(--size-xs) var(--size-sm);
-  font-size: var(--text-md);
-  border-radius: var(--radius-md);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: auto;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
-}
-
-.theme-toggle:hover {
-  background-color: var(--color-sidebar-accent);
-  color: var(--color-text);
-}
-
-.theme-toggle i {
-  transition: transform var(--transition-normal);
-}
-
-.dark-mode .theme-toggle i.fa-moon {
-  transform: rotate(180deg);
-}
-
-.dark-mode .theme-toggle i.fa-moon::before {
-  content: "\f185"; /* fa-sun icon code */
-}
-
 /* Info sections and post elements */
 .info-section,
 .post-info,

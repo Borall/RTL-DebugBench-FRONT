@@ -5,7 +5,7 @@
     
     // Initialize chartTheme based on global dark mode state
     function getGlobalTheme() {
-        return document.body.classList.contains('dark-mode') ? 'dark' : 'light';
+        return document.documentElement.classList.contains('dark-mode') ? 'dark' : 'light';
     }
     
     let chartTheme = getGlobalTheme();
@@ -402,15 +402,7 @@
     }
 
     function toggleChartTheme() {
-        // Toggle global dark mode
-        document.body.classList.toggle('dark-mode');
-        
-        // Update localStorage to persist the preference
-        const isDarkMode = document.body.classList.contains('dark-mode');
-        localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
-        
-        // Update chart theme to match global theme
-        chartTheme = getGlobalTheme();
+        chartTheme = chartTheme === 'dark' ? 'light' : 'dark';
         updateThemeButton();
         renderChart();
     }
@@ -584,23 +576,14 @@
     }
 
     function initEvents() {
-        // Listen for global theme changes (e.g., from sidebar toggle)
-        const observer = new MutationObserver((mutations) => {
-            mutations.forEach((mutation) => {
-                if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-                    const newTheme = getGlobalTheme();
-                    if (newTheme !== chartTheme) {
-                        chartTheme = newTheme;
-                        updateThemeButton();
-                        // Only re-render if modal is open
-                        if (document.getElementById('compare-modal')?.classList.contains('show')) {
-                            renderChart();
-                        }
-                    }
-                }
-            });
+        // Follow system changes while keeping the chart button local to the chart.
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+            chartTheme = getGlobalTheme();
+            updateThemeButton();
+            if (document.getElementById('compare-modal')?.classList.contains('show')) {
+                renderChart();
+            }
         });
-        observer.observe(document.body, { attributes: true });
         
         // Open via delegated event to handle dynamic rendering
         document.addEventListener('click', (e) => {

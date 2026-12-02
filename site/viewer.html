@@ -19,16 +19,7 @@
 
       gtag("config", "G-H9XFCMDPNS");
     </script>
-    <script>
-      // Initialize theme immediately to prevent flash
-      (function() {
-        const storedTheme = localStorage.getItem('theme');
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
-          document.documentElement.classList.add('dark-mode');
-        }
-      })();
-    </script>
+    <script src="js/systemTheme.js"></script>
     
     <link rel="icon" href="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" type="image/gif">
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
@@ -74,9 +65,6 @@
         <a href="https://github.com/LiLinxuan0511/rtl-benchmark-build" target="_blank" rel="noopener noreferrer" aria-label="rtl-benchmark-build on GitHub">
             <i class="fab fa-github"></i>
         </a>
-        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
-            <i class="fas fa-moon"></i>
-        </button>
     </div>
 </aside>
     
@@ -1823,39 +1811,7 @@
 
 
     <script>
-        function initTheme() {
-            const themeToggle = document.getElementById('theme-toggle');
-            const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
-            
-            // Move dark-mode class from documentElement to body if present
-            if (document.documentElement.classList.contains('dark-mode')) {
-                document.body.classList.add('dark-mode');
-                document.documentElement.classList.remove('dark-mode');
-            }
-            
-            if (themeToggle) {
-                themeToggle.addEventListener('click', () => {
-                    document.body.classList.toggle('dark-mode');
-                    
-                    const isDarkMode = document.body.classList.contains('dark-mode');
-                    localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
-                });
-            }
-            
-            prefersDarkScheme.addEventListener('change', (e) => {
-                if (!localStorage.getItem('theme')) {
-                    if (e.matches) {
-                        document.body.classList.add('dark-mode');
-                    } else {
-                        document.body.classList.remove('dark-mode');
-                    }
-                }
-            });
-        }
-        
         document.addEventListener('DOMContentLoaded', function() {
-            initTheme();
-            
             const currentPath = window.location.pathname;
             const currentPage = currentPath.split('/').pop().split('.')[0] || 'index';
             
