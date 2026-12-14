@@ -5,20 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SWE-bench</title>
     <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-H9XFCMDPNS"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-
-      gtag("config", "G-H9XFCMDPNS");
-    </script>
+    <link rel="stylesheet" href="css/vendors/fa/css/all.min.css">
+    
     <script src="js/systemTheme.js"></script>
     
     <link rel="icon" href="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" type="image/gif">
@@ -27,15 +15,15 @@
 <body class="">
     <div class="sidebar-overlay"></div>
 <header class="mobile-header">
-    <a href="/" class="mobile-logo">SWE-bench</a>
-    <button class="sidebar-opener" aria-label="Open menu">
+    <a href="/" class="mobile-logo">RTL-DebugBench</a>
+    <button class="sidebar-opener" aria-expanded="false" aria-controls="site-sidebar" aria-label="Open menu">
         <i class="fas fa-bars"></i>
     </button>
 </header>
 
-<aside class="sidebar" aria-label="Sidebar">
+<aside id="site-sidebar" class="sidebar" aria-label="Sidebar">
     <div class="sidebar-header">
-         <a href="/" class="sidebar-logo">SWE-bench</a>
+         <a href="/" class="sidebar-logo">RTL-DebugBench</a>
          <button class="mobile-nav-toggle" aria-label="Close menu">
              <i class="fas fa-times"></i>
          </button>
@@ -43,7 +31,11 @@
     <nav class="sidebar-nav">
         <ul>
             <li><a href="index.html" class="nav-link" data-page="index">Leaderboards</a></li>
-            <li class="nav-section-title">Benchmarks</li>
+            <li><a href="reference.html" class="nav-link" data-page="reference">Reference boards</a></li>
+            <li><a href="submit.html" class="nav-link" data-page="submit">Submit</a></li>
+            <li><a href="review.html" class="nav-link" data-page="review">Review</a></li>
+            <li><a href="format.html" class="nav-link" data-page="format">Format</a></li>
+            <li class="nav-section-title">SWE-bench reference</li>
             <li><a href="original.html" class="nav-link" data-page="original">SWE-bench</a></li>
             <li><a href="verified.html" class="nav-link" data-page="verified">SWE-bench Verified</a></li>
             <li><a href="multilingual.html" class="nav-link" data-page="multilingual">SWE-bench Multilingual</a></li>
@@ -56,7 +48,6 @@
             <li><a href="contact.html" class="nav-link" data-page="contact">Contact</a></li>
             <li><a href="citations.html" class="nav-link" data-page="citations">Citations</a></li>
             <li><a href="press.html" class="nav-link" data-page="press">Press</a></li>
-            <li><a href="submit.html" class="nav-link" data-page="submit">Submit</a></li>            
         </ul>
     </nav>
     <div class="sidebar-footer">

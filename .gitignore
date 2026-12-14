@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+var/
+*.sqlite*
+*.db
+*.db-*
+*.jsonl
+!demo/*.jsonl
+*.zip
+*.log
+*.pem
+private/

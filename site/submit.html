@@ -3,39 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Submit to SWE-bench</title>
+    <title>Submit a run · RTL-DebugBench</title>
     <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-H9XFCMDPNS"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-
-      gtag("config", "G-H9XFCMDPNS");
-    </script>
+    <link rel="stylesheet" href="css/vendors/fa/css/all.min.css">
+    <link rel="stylesheet" href="css/submission.css">
     <script src="js/systemTheme.js"></script>
-    
+
     <link rel="icon" href="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" type="image/gif">
 
 </head>
-<body class="">
+<body class="workflow-page">
     <div class="sidebar-overlay"></div>
 <header class="mobile-header">
-    <a href="/" class="mobile-logo">SWE-bench</a>
-    <button class="sidebar-opener" aria-label="Open menu">
+    <a href="/" class="mobile-logo">RTL-DebugBench</a>
+    <button class="sidebar-opener" aria-expanded="false" aria-controls="site-sidebar" aria-label="Open menu">
         <i class="fas fa-bars"></i>
     </button>
 </header>
 
-<aside class="sidebar" aria-label="Sidebar">
+<aside id="site-sidebar" class="sidebar" aria-label="Sidebar">
     <div class="sidebar-header">
-         <a href="/" class="sidebar-logo">SWE-bench</a>
+         <a href="/" class="sidebar-logo">RTL-DebugBench</a>
          <button class="mobile-nav-toggle" aria-label="Close menu">
              <i class="fas fa-times"></i>
          </button>
@@ -43,7 +31,11 @@
     <nav class="sidebar-nav">
         <ul>
             <li><a href="index.html" class="nav-link" data-page="index">Leaderboards</a></li>
-            <li class="nav-section-title">Benchmarks</li>
+            <li><a href="reference.html" class="nav-link" data-page="reference">Reference boards</a></li>
+            <li><a href="submit.html" class="nav-link" data-page="submit">Submit</a></li>
+            <li><a href="review.html" class="nav-link" data-page="review">Review</a></li>
+            <li><a href="format.html" class="nav-link" data-page="format">Format</a></li>
+            <li class="nav-section-title">SWE-bench reference</li>
             <li><a href="original.html" class="nav-link" data-page="original">SWE-bench</a></li>
             <li><a href="verified.html" class="nav-link" data-page="verified">SWE-bench Verified</a></li>
             <li><a href="multilingual.html" class="nav-link" data-page="multilingual">SWE-bench Multilingual</a></li>
@@ -56,7 +48,6 @@
             <li><a href="contact.html" class="nav-link" data-page="contact">Contact</a></li>
             <li><a href="citations.html" class="nav-link" data-page="citations">Citations</a></li>
             <li><a href="press.html" class="nav-link" data-page="press">Press</a></li>
-            <li><a href="submit.html" class="nav-link" data-page="submit">Submit</a></li>            
         </ul>
     </nav>
     <div class="sidebar-footer">
@@ -65,49 +56,123 @@
         </a>
     </div>
 </aside>
-    
+
     <div class="main-content">
-        
-    <header class="page-header">
-        <div class="container">
-            <h1>Submit to SWE-bench</h1>
-            <p>Guidelines for contributing your model's results to the SWE-bench leaderboard.</p>
-        </div>
-    </header>
 
-    <div class="container">
-        <div class="announcement-container">
-            All official submissions to the SWE-bench leaderboard are maintained at&nbsp;
-            <a href="https://github.com/swe-bench/experiments/" class="light-blue-link" target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-github"></i> SWE-bench/experiments
-            </a>
-        </div>
-        <h3 style="margin-top:1rem;">
-            Evaluating on SWE-bench
-        </h3>
-        <p>
-            Check out the main <a href="https://swebench.com/SWE-bench/">SWE-bench</a> repository docs for instructions on how to generate and evaluate predictions on SWE-bench [Lite, Verified, Multimodal].
-        </p>
-        <p>
-            SWE-bench evaluation can be carried out either locally or via cloud compute platforms with our
-            <a href="https://github.com/swe-bench/sb-cli/">sb-cli</a> tool (Recommended) or
-            <a href="https://www.swebench.com/SWE-bench/guides/evaluation/#cloud-based-evaluation">Modal</a>.
-        </p>
-        <p>
-            For SWE-bench Multimodal, SWE-bench evaluation can only be carried out via
-            <a href="https://github.com/swe-bench/sb-cli/">sb-cli</a>.
-        </p>
-        <hr />
-        <h3>Submit to Leaderboard</h3>
-        <p>
-            If you are interested in submitting your system or model to any of our leaderboards,
-            please follow the instructions posted at
-            <a href="https://github.com/swe-bench/experiments/" class="light-blue-link" target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-github"></i> SWE-bench/experiments</a>.
-        </p>
-    </div>
+        <header class="page-header">
+            <div class="container"><h1>Submit a run</h1></div>
+        </header>
+        <main class="container workflow">
+            <nav class="run-tabs" aria-label="Submissions">
+                <a href="#new" id="new-tab" aria-current="page">New submission</a>
+                <a href="#status" id="status-tab">Track a submission</a>
+            </nav>
+            <noscript>Enable JavaScript to upload files or check a receipt.</noscript>
 
-        
+            <section id="new-run" aria-label="New submission">
+                <p id="benchmark-loading" role="status">Loading the current benchmark…</p>
+                <div class="run-layout" id="submit-layout" hidden>
+                    <form id="submission-form" method="post" enctype="multipart/form-data" class="paper">
+                        <input type="hidden" name="version" id="version">
+                        <fieldset class="form-part">
+                            <legend>Run details</legend>
+                            <p class="hint">These names appear on the leaderboard after review.</p>
+                            <div class="field-grid">
+                                <label>Agent
+                                    <input class="form-control" name="agent" maxlength="100" required placeholder="SignalCheck">
+                                </label>
+                                <label>Model &amp; version
+                                    <input class="form-control" name="model" maxlength="100" required placeholder="Rule-based">
+                                </label>
+                                <label class="wide">Team or author
+                                    <input class="form-control" name="team" maxlength="100" required placeholder="Local demo">
+                                </label>
+                            </div>
+                        </fieldset>
+
+                        <fieldset class="form-part">
+                            <legend>Diagnosis results</legend>
+                            <p class="hint" id="result-hint"></p>
+                            <label for="results" class="sr-label">Diagnosis results (JSONL)</label>
+                            <input class="form-control" type="file" id="results" name="results" accept=".jsonl,.ndjson" required aria-describedby="result-hint">
+                            <a class="small-link" href="format.html" target="_blank" rel="noopener">View the JSONL format ↗</a>
+                        </fieldset>
+
+                        <fieldset class="form-part">
+                            <legend>Agent source</legend>
+                            <p class="hint">Reviewers use this exact version to repeat your run. Remove API keys and private credentials.</p>
+                            <div class="source-types">
+                                <label><input type="radio" name="method" value="zip" checked> Upload ZIP</label>
+                                <label><input type="radio" name="method" value="github"> GitHub repository</label>
+                            </div>
+                            <div id="zip-fields">
+                                <label for="source" id="source-label">Source archive</label>
+                                <input class="form-control" type="file" id="source" name="source" accept=".zip,application/zip" required>
+                            </div>
+                            <div id="github-fields" class="vertical" hidden>
+                                <label>GitHub repository URL
+                                    <input class="form-control" type="url" name="github" placeholder="https://github.com/owner/repository" required disabled>
+                                </label>
+                                <label>Full commit SHA
+                                    <input class="form-control mono" name="commit" pattern="[0-9a-fA-F]{40}" title="Enter the full 40-character hexadecimal commit SHA." placeholder="40 hexadecimal characters" required disabled>
+                                </label>
+                            </div>
+                            <label class="run-steps">Run instructions
+                                <textarea class="form-control" rows="4" required name="instructions" maxlength="4000" placeholder="List dependencies, environment variable names, and the command that creates the results file."></textarea>
+                            </label>
+                        </fieldset>
+                        <div class="form-submit">
+                            <p id="submit-error" class="notice" role="alert" hidden></p>
+                            <button class="button-primary" id="submit-run" type="submit">Submit for scoring</button>
+                        </div>
+                    </form>
+                    <aside class="run-aside" aria-label="Benchmark and downloads">
+                        <section class="side-info">
+                            <h2 id="benchmark-title"></h2>
+                            <p class="hint" id="benchmark-meta"></p>
+                            <a href="/api/tasks" download="tasks.jsonl">Download tasks</a>
+                            <a href="/api/template" download="predictions.jsonl">Download results template</a>
+                        </section>
+                        <section id="demo-downloads" class="side-info demo-files" hidden>
+                            <h2>Try a demo run</h2>
+                            <p>Use both files below to try the submission and review process with sample data.</p>
+                            <a href="/api/demo/results" download="results.jsonl">Sample results · JSONL</a>
+                            <a href="/api/demo/source" download="agent.zip">Sample Agent · ZIP</a>
+                            <p>Extract the ZIP beside <code>tasks.jsonl</code>, then run</p>
+                            <code class="command">python agent.py tasks.jsonl results.jsonl</code>
+                            <button type="button" class="button-secondary" id="demo-fill">Load demo files and details</button>
+                        </section>
+                        <section class="side-info">
+                            <h2>After you submit</h2>
+                            <p>Save your private receipt to check the initial score. Reviewers rerun your Agent, then approve or reject the result. Only approved retest scores appear on the leaderboard.</p>
+                        </section>
+                    </aside>
+                </div>
+            </section>
+
+            <section id="track-run" class="track-panel" aria-label="Track a submission" hidden>
+                <div id="receipt-panel" class="paper plain" hidden>
+                    <h2 tabindex="-1" id="receipt-heading">Submission received</h2>
+                    <p class="hint">Save this private receipt before leaving. Anyone with it can check this submission.</p>
+                    <div class="lookup-row">
+                        <label for="receipt" class="sr-label">Private receipt</label>
+                        <input id="receipt" class="form-control mono" readonly autocomplete="off">
+                        <button id="copy-receipt" type="button">Copy receipt</button>
+                        <button id="save-receipt" type="button">Save as file</button>
+                    </div>
+                    <p id="copy-status" role="status" class="hint"></p>
+                </div>
+                <form id="lookup-form" method="post" class="paper plain" autocomplete="off">
+                    <label for="lookup-receipt">Private receipt</label>
+                    <div class="lookup-row">
+                        <input id="lookup-receipt" class="form-control mono" type="password" required autocomplete="off" placeholder="Paste the receipt from your submission">
+                        <button type="submit" class="button-primary">Check status</button>
+                    </div>
+                    <p id="lookup-error" class="notice" role="alert" hidden></p>
+                </form>
+                <div id="lookup-results" aria-live="polite"></div>
+            </section>
+        </main>
         <footer class="footer">
             <div class="container">
                 <div class="footer-content">
@@ -123,93 +188,7 @@
         </footer>
     </div>
 
-    <!-- Common JS files -->
-    <script src="js/mainResults.js"></script>
-    <script src="js/citation.js"></script>
-    <script src="js/citationFormat.js"></script>
-    
-    <!-- Page-specific JS files will be injected here -->
-    
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const currentPath = window.location.pathname;
-            const currentPage = currentPath.split('/').pop().split('.')[0] || 'index';
-            
-            const navLinks = document.querySelectorAll('.nav-link');
-            navLinks.forEach(link => {
-                const linkPage = link.getAttribute('data-page');
-                if (linkPage === currentPage) {
-                    link.classList.add('active');
-                }
-                
-                if (currentPage === 'index' && window.location.hash) {
-                    const currentHash = window.location.hash.substring(1);
-                    if (linkPage === currentHash) {
-                        link.classList.add('active');
-                    }
-                }
-            });
-            
-            const sidebarOpener = document.querySelector('.sidebar-opener');
-            const sidebarCloser = document.querySelector('.sidebar .mobile-nav-toggle');
-            const sidebar = document.querySelector('.sidebar');
-            const overlay = document.querySelector('.sidebar-overlay');
-            
-            if ((sidebarOpener || sidebarCloser) && sidebar && overlay) {
-                function toggleMenu() {
-                    sidebar.classList.toggle('open');
-                    overlay.classList.toggle('active');
-                }
-                
-                function openMenu() {
-                    sidebar.classList.add('open');
-                    overlay.classList.add('active');
-                }
-                
-                function closeMenu() {
-                    sidebar.classList.remove('open');
-                    overlay.classList.remove('active');
-                }
-                
-                if (sidebarOpener) {
-                    sidebarOpener.addEventListener('click', function(e) {
-                        e.preventDefault();
-                        openMenu();
-                    });
-                }
-                
-                if (sidebarCloser) {
-                    sidebarCloser.addEventListener('click', function(e) {
-                        e.preventDefault();
-                        closeMenu();
-                    });
-                }
-                
-                overlay.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    closeMenu();
-                });
-                
-                navLinks.forEach(link => {
-                    link.addEventListener('click', () => {
-                        if (sidebar.classList.contains('open')) {
-                            closeMenu();
-                        }
-                    });
-                });
-                
-                document.addEventListener('keydown', function(e) {
-                    if (e.key === 'Escape' && sidebar.classList.contains('open')) {
-                        closeMenu();
-                    }
-                });
-            }
-        });
-    </script>
-
-    
-    <!-- Optional page-specific scripts -->
-    
+    <script src="js/workflow.js"></script>
+    <script src="js/submission.js"></script>
 </body>
-</html> 
+</html>

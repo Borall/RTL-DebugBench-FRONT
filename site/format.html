@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submission Format · RTL-DebugBench</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/vendors/fa/css/all.min.css">
+    <link rel="stylesheet" href="css/submission.css">
+    <script src="js/systemTheme.js"></script>
+
+    <link rel="icon" href="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" type="image/gif">
+
+    <link rel="stylesheet" href="css/board.css">
+</head>
+<body class="workflow-page">
+    <div class="sidebar-overlay"></div>
+<header class="mobile-header">
+    <a href="/" class="mobile-logo">RTL-DebugBench</a>
+    <button class="sidebar-opener" aria-expanded="false" aria-controls="site-sidebar" aria-label="Open menu">
+        <i class="fas fa-bars"></i>
+    </button>
+</header>
+
+<aside id="site-sidebar" class="sidebar" aria-label="Sidebar">
+    <div class="sidebar-header">
+         <a href="/" class="sidebar-logo">RTL-DebugBench</a>
+         <button class="mobile-nav-toggle" aria-label="Close menu">
+             <i class="fas fa-times"></i>
+         </button>
+    </div>
+    <nav class="sidebar-nav">
+        <ul>
+            <li><a href="index.html" class="nav-link" data-page="index">Leaderboards</a></li>
+            <li><a href="reference.html" class="nav-link" data-page="reference">Reference boards</a></li>
+            <li><a href="submit.html" class="nav-link" data-page="submit">Submit</a></li>
+            <li><a href="review.html" class="nav-link" data-page="review">Review</a></li>
+            <li><a href="format.html" class="nav-link" data-page="format">Format</a></li>
+            <li class="nav-section-title">SWE-bench reference</li>
+            <li><a href="original.html" class="nav-link" data-page="original">SWE-bench</a></li>
+            <li><a href="verified.html" class="nav-link" data-page="verified">SWE-bench Verified</a></li>
+            <li><a href="multilingual.html" class="nav-link" data-page="multilingual">SWE-bench Multilingual</a></li>
+            <li><a href="multimodal.html" class="nav-link" data-page="multimodal">SWE-bench Multimodal</a></li>
+            <li><a href="lite.html" class="nav-link" data-page="lite">SWE-bench Lite</a></li>
+            <li class="nav-section-title">About</li>
+            <li><a href="https://openreview.net/pdf?id=VTF8yNQM66" class="nav-link" data-page="paper">Paper <i class="fas fa-external-link-alt"></i></a></li>
+            <li><a href="https://swebench.com/SWE-bench/" class="nav-link" data-page="docs">Docs <i class="fas fa-external-link-alt"></i></a></li>
+            <li><a href="blog.html" class="nav-link" data-page="blog">Blog</a></li>
+            <li><a href="contact.html" class="nav-link" data-page="contact">Contact</a></li>
+            <li><a href="citations.html" class="nav-link" data-page="citations">Citations</a></li>
+            <li><a href="press.html" class="nav-link" data-page="press">Press</a></li>
+        </ul>
+    </nav>
+    <div class="sidebar-footer">
+        <a href="https://github.com/LiLinxuan0511/rtl-benchmark-build" target="_blank" rel="noopener noreferrer" aria-label="rtl-benchmark-build on GitHub">
+            <i class="fab fa-github"></i>
+        </a>
+    </div>
+</aside>
+
+    <div class="main-content">
+
+        <header class="page-header">
+            <div class="container"><h1>Submission Format</h1></div>
+        </header>
+        <main class="container workflow format-page">
+            <article>
+                <a href="/api/tasks">Download tasks ↓</a> &nbsp; · &nbsp; <a href="/api/template">Download results template ↓</a>
+                <h2>One diagnosis record per task</h2>
+                <p>Run your Agent on the supplied RTL and specifications. Return a UTF-8 JSONL file of up to 8 MiB, with every task ID exactly once. Write one JSON object per line, up to 256 KiB each. This synthetic example is expanded for readability.</p>
+                <pre>{
+  &quot;task_id&quot;: &quot;demo-gate&quot;,
+  &quot;candidate_ranking&quot;: [
+    {
+      &quot;bug_lineno&quot;: [
+        [
+          2,
+          2
+        ]
+      ]
+    }
+  ],
+  &quot;bug_info&quot;: [
+    {
+      &quot;bug_lineno&quot;: [
+        [
+          2,
+          2
+        ]
+      ],
+      &quot;bug_type&quot;: {
+        &quot;level1&quot;: &quot;Functional Bug&quot;,
+        &quot;level2&quot;: &quot;Logic Operation Bug&quot;
+      },
+      &quot;bug_desc&quot;: &quot;With one input high, OR raises both even though both inputs must be high.&quot;,
+      &quot;fix_hint&quot;: &quot;Require both inputs to be asserted.&quot;
+    }
+  ]
+}</pre>
+                <p>Order <code>candidate_ranking</code> from most to least suspicious. Include each accepted <code>bug_info</code> location in the ranking. Both lists may be empty and each can contain up to 64 entries. Use one entry per independent root cause.</p>
+                <p>Count lines from 1, with inclusive endpoints. Use up to 64 sorted, disjoint ranges per location. For multiple files, group ranges by exact file path as in <code>[{&quot;file&quot;: &quot;buffer.sv&quot;, &quot;lines&quot;: [[2, 2]]}]</code>. Include each file only once per location.</p>
+                <h2>Diagnosis labels</h2>
+                <p>Use these exact level 1 and level 2 pairs. Both <code>bug_desc</code> and <code>fix_hint</code> require 1–16,384 characters each. Describe a possible fix in words. No patch is needed.</p>
+                <ul><li><strong>Functional Bug</strong> — Boundary Condition Bug, Data Flow Bug, Exception Scenario Bug, General Control Flow Bug, Logic Operation Bug, State Machine Control Flow Bug</li><li><strong>Non-functional Bug</strong> — Configuration Bug, Syntax Error</li></ul>
+                <h2>Reproducible Agent source</h2>
+                <p>Provide a ZIP (up to 20 MiB compressed, 100 MiB extracted and 2,000 entries) or a public GitHub repository URL with a full 40-character commit SHA. Include dependencies, model version, settings and the launch command. Remove all credentials.</p>
+                <p>The default offline runner calls <code>python agent.py /input/tasks.jsonl /output/results.jsonl</code> with the source root as the working directory. Explain any special runtime requirements in the instructions. <a href="/api/retest-guide">Reviewer guide ↗</a></p>
+                <h2 id="metrics">Scoring · entry-v1</h2>
+                <p>Within each task, a prediction and a reference must share a line in the same file. One-to-one matching maximizes the number of matched root causes, then their total line intersection over union (IoU).</p>
+                <ul>
+                    <li>Precision = matches / predicted causes. Recall = matches / reference causes. F1 = twice the matches divided by the combined number of predicted and reference causes, summed across tasks.</li>
+                    <li>Mean line IoU and exact two-level type accuracy use all reference causes as their denominator. Unmatched references contribute zero.</li>
+                    <li>Hit@1 and Hit@5 count the fraction of tasks with a reference overlap among the first one or five ranked line ranges. Descriptions and hints are checked for presence only.</li>
+                </ul>
+                <p>Keep the private receipt to view your scores. Reviewers must explain discrepancies before publishing. Only the approved retest contributes to the ranking.</p>
+                <a href="submit.html">Submit a run →</a>
+            </article>
+        </main>
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-copyright">
+                        &copy; 2026 IME-RTL-DebugBench Team. All rights reserved.
+                    </div>
+                    <div class="footer-links">
+                        <a href="https://github.com/LiLinxuan0511/rtl-benchmark-build" target="_blank">GitHub</a>
+                        <a href="https://huggingface.co/datasets/rtl-debug-bench/rtl-debug-bench" target="_blank">HuggingFace</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/workflow.js"></script>
+
+</body>
+</html>

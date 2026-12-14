@@ -1,0 +1,16 @@
+*
+!requirements.txt
+!app.py
+!serve.py
+!benchmark.py
+!benchscore.py
+!storage.py
+!schema.sql
+!site/
+!tools/
+!demo/
+**/__pycache__
+**/.env
+**/*.sqlite*
+**/*.jsonl
+!demo/gold.jsonl

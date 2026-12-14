@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review submissions · RTL-DebugBench</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/vendors/fa/css/all.min.css">
+    <link rel="stylesheet" href="css/submission.css">
+    <script src="js/systemTheme.js"></script>
+
+    <link rel="icon" href="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" type="image/gif">
+
+</head>
+<body class="workflow-page">
+    <div class="sidebar-overlay"></div>
+<header class="mobile-header">
+    <a href="/" class="mobile-logo">RTL-DebugBench</a>
+    <button class="sidebar-opener" aria-expanded="false" aria-controls="site-sidebar" aria-label="Open menu">
+        <i class="fas fa-bars"></i>
+    </button>
+</header>
+
+<aside id="site-sidebar" class="sidebar" aria-label="Sidebar">
+    <div class="sidebar-header">
+         <a href="/" class="sidebar-logo">RTL-DebugBench</a>
+         <button class="mobile-nav-toggle" aria-label="Close menu">
+             <i class="fas fa-times"></i>
+         </button>
+    </div>
+    <nav class="sidebar-nav">
+        <ul>
+            <li><a href="index.html" class="nav-link" data-page="index">Leaderboards</a></li>
+            <li><a href="reference.html" class="nav-link" data-page="reference">Reference boards</a></li>
+            <li><a href="submit.html" class="nav-link" data-page="submit">Submit</a></li>
+            <li><a href="review.html" class="nav-link" data-page="review">Review</a></li>
+            <li><a href="format.html" class="nav-link" data-page="format">Format</a></li>
+            <li class="nav-section-title">SWE-bench reference</li>
+            <li><a href="original.html" class="nav-link" data-page="original">SWE-bench</a></li>
+            <li><a href="verified.html" class="nav-link" data-page="verified">SWE-bench Verified</a></li>
+            <li><a href="multilingual.html" class="nav-link" data-page="multilingual">SWE-bench Multilingual</a></li>
+            <li><a href="multimodal.html" class="nav-link" data-page="multimodal">SWE-bench Multimodal</a></li>
+            <li><a href="lite.html" class="nav-link" data-page="lite">SWE-bench Lite</a></li>
+            <li class="nav-section-title">About</li>
+            <li><a href="https://openreview.net/pdf?id=VTF8yNQM66" class="nav-link" data-page="paper">Paper <i class="fas fa-external-link-alt"></i></a></li>
+            <li><a href="https://swebench.com/SWE-bench/" class="nav-link" data-page="docs">Docs <i class="fas fa-external-link-alt"></i></a></li>
+            <li><a href="blog.html" class="nav-link" data-page="blog">Blog</a></li>
+            <li><a href="contact.html" class="nav-link" data-page="contact">Contact</a></li>
+            <li><a href="citations.html" class="nav-link" data-page="citations">Citations</a></li>
+            <li><a href="press.html" class="nav-link" data-page="press">Press</a></li>
+        </ul>
+    </nav>
+    <div class="sidebar-footer">
+        <a href="https://github.com/LiLinxuan0511/rtl-benchmark-build" target="_blank" rel="noopener noreferrer" aria-label="rtl-benchmark-build on GitHub">
+            <i class="fab fa-github"></i>
+        </a>
+    </div>
+</aside>
+
+    <div class="main-content">
+
+        <header class="page-header">
+            <div class="container"><h1>Review submissions</h1></div>
+        </header>
+        <main class="container workflow">
+            <noscript>Enable JavaScript to open the review queue.</noscript>
+            <form id="login-form" class="paper plain login-panel" method="post" autocomplete="off">
+                <h2>Reviewer access</h2>
+                <p class="hint">Use the administrator token for this server. Reloading the page signs you out.</p>
+                <label for="admin-token">Reviewer token</label>
+                <div class="lookup-row">
+                    <input class="form-control mono" type="password" id="admin-token" required autocomplete="off">
+                    <button type="submit" class="button-primary">Open queue</button>
+                </div>
+                <p id="login-error" class="notice" role="alert" hidden></p>
+            </form>
+            <section id="review-panel" aria-label="Review submissions" hidden>
+                <div class="panel-head">
+                    <div>
+                        <h2 id="queue-title">Review queue</h2>
+                        <p class="hint" id="review-benchmark"></p>
+                    </div>
+                    <div class="action-strip">
+                        <a class="small-link" href="/api/retest-guide" target="_blank" rel="noopener">Retest guide ↗</a>
+                        <button type="button" id="refresh-queue">Refresh</button>
+                        <button type="button" id="logout">Sign out</button>
+                    </div>
+                </div>
+                <p id="review-error" class="notice" role="alert" hidden></p>
+                <p id="review-success" role="status" class="notice ok" hidden></p>
+                <div class="review-layout">
+                    <aside class="paper queue">
+                        <label for="queue-filter" class="sr-label">Filter by status</label>
+                        <select id="queue-filter" class="form-control form-select">
+                            <option value="">All submissions</option>
+                            <option value="pending">Awaiting retest</option>
+                            <option value="retested">Awaiting decision</option>
+                            <option value="published">Published</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                        <div id="review-queue" aria-label="Submissions"></div>
+                    </aside>
+                    <p id="empty-queue" class="hint" hidden>No submissions in this view.</p>
+                    <article class="paper plain" id="review-detail" hidden>
+                        <div id="review-summary"></div>
+                        <section class="review-section">
+                            <h3>Reproduce the run</h3>
+                            <p class="hint">Review the code first. Run it in a separate, isolated environment with only the public tasks and required dependencies.</p>
+                            <div class="action-strip">
+                                <a href="/api/tasks" download="tasks.jsonl">Tasks</a>
+                                <button type="button" id="get-results">Original results</button>
+                                <button type="button" id="get-rerun" hidden>Retest results</button>
+                                <button type="button" id="get-source">Agent ZIP</button>
+                                <a id="github-link" rel="noopener noreferrer" target="_blank" hidden>Open GitHub commit ↗</a>
+                            </div>
+                            <p class="hint mono" id="source-version"></p>
+                            <h4>Author’s instructions</h4>
+                            <div class="run-text" id="instructions"></div>
+                        </section>
+                        <section class="review-section" id="demo-retest-panel" hidden>
+                            <h3>Built-in demo</h3>
+                            <p class="hint">The ZIP matches the bundled sample. Rerun the trusted local copy on both demo tasks, or upload a separate retest below.</p>
+                            <button id="demo-retest" class="button-primary" type="button">Rerun demo Agent</button>
+                        </section>
+                        <form id="retest-form" class="review-section vertical" method="post" enctype="multipart/form-data" hidden>
+                            <h3>Score an independent retest</h3>
+                            <label>Retest results <span class="hint" id="retest-hint"></span>
+                                <input type="file" id="retest-file" class="form-control" name="results" required accept=".jsonl,.ndjson">
+                            </label>
+                            <label>Retest note <span class="hint">(optional, visible to the submitter)</span>
+                                <textarea class="form-control" name="note" id="retest-note" rows="2" maxlength="2000"></textarea>
+                            </label>
+                            <button type="submit" class="button-primary">Score retest</button>
+                        </form>
+                        <form id="decision-form" class="review-section vertical" method="post" hidden>
+                            <h3>Review decision</h3>
+                            <p id="decision-hint" class="hint"></p>
+                            <label for="decision-note">Decision note <span class="hint">(visible to the submitter)</span>
+                                <textarea class="form-control" name="note" id="decision-note" rows="3" maxlength="2000"></textarea>
+                            </label>
+                            <div class="action-strip">
+                                <button type="submit" id="publish" value="publish" class="button-primary">Publish retest score</button>
+                                <button type="submit" id="reject" value="reject" class="reject-button">Reject submission</button>
+                            </div>
+                        </form>
+                        <p id="action-error" class="notice" role="alert" hidden></p>
+                    </article>
+                </div>
+            </section>
+        </main>
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-copyright">
+                        &copy; 2026 IME-RTL-DebugBench Team. All rights reserved.
+                    </div>
+                    <div class="footer-links">
+                        <a href="https://github.com/LiLinxuan0511/rtl-benchmark-build" target="_blank">GitHub</a>
+                        <a href="https://huggingface.co/datasets/rtl-debug-bench/rtl-debug-bench" target="_blank">HuggingFace</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/workflow.js"></script>
+    <script src="js/review.js"></script>
+</body>
+</html>
